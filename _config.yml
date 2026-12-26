@@ -90,6 +90,9 @@ author:
   # location         : "Korea"
   # email            : "govindah08@gmail.com"
   links:
+    - label: "Journal"
+      icon: "fas fa-fw fa-book"
+      url: "/journal/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/govin08"
@@ -242,6 +245,13 @@ compress_html:
     envs: development
 
 
+# Journal collection (_journal/*.md)
+collections:
+  journal:
+    output: true
+    permalink: /journal/:name/
+
+
 # Defaults
 defaults:
   - scope:
@@ -259,6 +269,17 @@ defaults:
       toc_sticky: true
       toc_label: 목차
       toc_icon: "fas fa-table"
+  - scope:
+      path: "_journal"
+      type: journal
+    values:
+      layout: single
+      author_profile: false
+      read_time: false
+      comments: false
+      share: false
+      related: false
+      show_date: true
   - scope:
       path: "_pages"
       type: pages

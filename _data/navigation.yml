@@ -4,6 +4,8 @@ main:
     url: "/"
   - title: "Introduce"
     url: /about/
+  - title: "Journal"
+    url: /journal/
   - title: "Category"
     url: /categories/
   - title: "Tag"
