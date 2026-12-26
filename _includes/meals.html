@@ -1,0 +1,51 @@
+{%- comment -%}
+  일기 맨 위에 "오늘의 기록" 상자(체중, 식단, 합계 칼로리)를 표시합니다.
+  사용: {% include meals.html meals=page.meals weight=page.weight %}
+  칼로리표: _data/foods.yml
+{%- endcomment -%}
+{%- assign m_meals = include.meals -%}
+{%- assign m_weight = include.weight -%}
+{%- if m_meals or m_weight -%}
+{%- assign m_foods = site.data.foods -%}
+{%- assign m_keys = "breakfast,lunch,dinner,snack" | split: "," -%}
+{%- assign m_labels = "아침,점심,저녁,간식" | split: "," -%}
+{%- assign m_total = 0 -%}
+{%- assign m_missing = "" -%}
+<div class="notice--info">
+  <h4 class="no_toc">오늘의 기록</h4>
+  {%- if m_weight %}
+  <p><strong>체중: {{ m_weight }} kg</strong></p>
+  {%- endif %}
+  {%- if m_meals %}
+  <ul>
+  {%- for m_key in m_keys -%}
+    {%- assign m_items = m_meals[m_key] -%}
+    {%- if m_items and m_items.size > 0 -%}
+      {%- assign m_sub = 0 -%}
+      {%- assign m_line = "" -%}
+      {%- for m_item in m_items -%}
+        {%- assign m_name = m_item[0] -%}
+        {%- assign m_qty = m_item[1] -%}
+        {%- assign m_food = m_foods[m_name] -%}
+        {%- unless forloop.first -%}{%- assign m_line = m_line | append: " · " -%}{%- endunless -%}
+        {%- if m_food -%}
+          {%- assign m_kcal = m_food.kcal | times: m_qty -%}
+          {%- assign m_sub = m_sub | plus: m_kcal -%}
+          {%- assign m_line = m_line | append: m_name | append: " " | append: m_qty | append: m_food.unit -%}
+        {%- else -%}
+          {%- assign m_line = m_line | append: m_name | append: " " | append: m_qty | append: "(미등록)" -%}
+          {%- assign m_missing = m_missing | append: m_name | append: " " -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign m_total = m_total | plus: m_sub -%}
+      <li><strong>{{ m_labels[forloop.index0] }}</strong> {{ m_line }} <span>({{ m_sub | round }} kcal)</span></li>
+    {%- endif -%}
+  {%- endfor -%}
+  </ul>
+  <p><strong>오늘 합계: 약 {{ m_total | round }} kcal</strong></p>
+  {%- if m_missing != "" %}
+  <p><small>칼로리표에 없어 합계에서 빠진 음식: {{ m_missing }}(_data/foods.yml에 추가하세요)</small></p>
+  {%- endif %}
+  {%- endif %}
+</div>
+{%- endif -%}

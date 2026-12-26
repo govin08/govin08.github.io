@@ -273,7 +273,7 @@ defaults:
       path: "_journal"
       type: journal
     values:
-      layout: single
+      layout: journal
       author_profile: false
       read_time: false
       comments: false
