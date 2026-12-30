@@ -3,6 +3,24 @@ layout: single
 ---
 
 <style>
+  /* 문제 글은 한 단으로: 경로, 제목, 문제, 풀이를 같은 폭으로 화면 가운데에 */
+  .layout--problem #main,
+  .layout--problem .breadcrumbs {
+    max-width: 47em;
+  }
+  .layout--problem .breadcrumbs ol {
+    float: none;
+    width: 100%;
+  }
+  .layout--problem .page {
+    float: none;
+    width: 100%;
+    padding-right: 0;
+  }
+  .layout--problem .page__content {
+    word-break: keep-all;
+  }
+
   /* 풀이의 보기 채점 표시: 옳으면 동그라미, 틀리면 빗금 */
   .correct,
   .wrong {
@@ -42,10 +60,7 @@ layout: single
     margin: 0 auto;
   }
 
-  /* 문제 원문: 시험지처럼 좁은 폭, 수식은 왼쪽 들여쓰기 */
-  .exam {
-    max-width: 31em;
-  }
+  /* 문제 원문: 수식은 시험지처럼 왼쪽 들여쓰기 */
   .exam .MJXc-display,
   .exam .MathJax_Display {
     text-align: left !important;

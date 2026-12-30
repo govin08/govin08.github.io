@@ -1,12 +1,27 @@
-{% if page.previous or page.next %}
+{% assign pager_previous = page.previous %}
+{% assign pager_next = page.next %}
+{% if page.collection == 'problems' %}
+  {% comment %} problems: same exam only, in order of problem number {% endcomment %}
+  {% assign pager_previous = nil %}
+  {% assign pager_next = nil %}
+  {% assign siblings = site.problems | where: "exam", page.exam | sort: "number" %}
+  {% for p in siblings %}
+    {% if p.number < page.number %}
+      {% assign pager_previous = p %}
+    {% elsif p.number > page.number and pager_next == nil %}
+      {% assign pager_next = p %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% if pager_previous or pager_next %}
   <nav class="pagination">
-    {% if page.previous %}
-      <a href="{{ page.previous.url | relative_url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
+    {% if pager_previous %}
+      <a href="{{ pager_previous.url | relative_url }}" class="pagination--pager" title="{{ pager_previous.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
     {% else %}
       <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
     {% endif %}
-    {% if page.next %}
-      <a href="{{ page.next.url | relative_url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
+    {% if pager_next %}
+      <a href="{{ pager_next.url | relative_url }}" class="pagination--pager" title="{{ pager_next.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
     {% else %}
       <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
     {% endif %}
