@@ -12,6 +12,8 @@ main:
     url: /search/
   - title: "Journal"
     url: /journal/
+  - title: "Problems"
+    url: /problems/
 docs:
   - title: ""
   - children:

@@ -245,11 +245,14 @@ compress_html:
     envs: development
 
 
-# Journal collection (_journal/*.md)
+# Journal / Problems collections (_journal/*.md, _problems/*.md)
 collections:
   journal:
     output: true
     permalink: /journal/:name/
+  problems:
+    output: true
+    permalink: /problems/:name/
 
 
 # Defaults
@@ -279,6 +282,17 @@ defaults:
       comments: false
       share: false
       related: false
+  - scope:
+      path: "_problems"
+      type: problems
+    values:
+      layout: single
+      author_profile: false
+      read_time: false
+      comments: false
+      share: false
+      related: false
+      use_math: true
       show_date: true
   - scope:
       path: "_pages"
