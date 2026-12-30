@@ -286,7 +286,7 @@ defaults:
       path: "_problems"
       type: problems
     values:
-      layout: single
+      layout: problem
       author_profile: false
       read_time: false
       comments: false

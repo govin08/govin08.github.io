@@ -8,7 +8,12 @@ layout: archive
 <div class="entries-list">
 {% for post in entries %}
   {% if post.exam == page.exam %}
-    {% include archive-single.html type="list" %}
+    <div class="list__item">
+      <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+        <h2 class="archive__item-title no_toc" itemprop="headline"><a href="{{ post.url | relative_url }}" rel="permalink">{{ post.title }}</a></h2>
+        {% include page__meta.html type="list" %}
+      </article>
+    </div>
   {% endif %}
 {% endfor %}
 </div>
