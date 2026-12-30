@@ -1,0 +1,16 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+{% assign exams = site.pages | where: "layout", "problem-exam" | sort: "exam_date" | reverse %}
+<div class="entries-list">
+{% for exam in exams %}
+  <div class="list__item">
+    <article class="archive__item">
+      <h2 class="archive__item-title no_toc"><a href="{{ exam.url | relative_url }}">{{ exam.title }}</a></h2>
+    </article>
+  </div>
+{% endfor %}
+</div>

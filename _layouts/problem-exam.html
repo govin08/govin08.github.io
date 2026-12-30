@@ -1,0 +1,14 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+{% assign entries = site.problems | sort: "number" %}
+<div class="entries-list">
+{% for post in entries %}
+  {% if post.exam == page.exam %}
+    {% include archive-single.html type="list" %}
+  {% endif %}
+{% endfor %}
+</div>

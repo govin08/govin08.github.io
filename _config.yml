@@ -252,7 +252,7 @@ collections:
     permalink: /journal/:name/
   problems:
     output: true
-    permalink: /problems/:name/
+    permalink: /problems/:path/
 
 
 # Defaults
