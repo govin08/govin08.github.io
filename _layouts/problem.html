@@ -87,6 +87,14 @@ layout: single
     gap: 0.4em 1em;
     margin-bottom: 1.3em;
   }
+  /* 짧은 선지 다섯 개를 한 줄에 */
+  .options-5 {
+    grid-template-columns: repeat(auto-fit, minmax(4.1em, 1fr));
+    gap: 0.4em 0.1em;
+  }
+  .options span {
+    white-space: nowrap;
+  }
 </style>
 
 {% comment %} ㄱ(O) 는 동그라미, ㄷ(X) 는 빗금으로 바꾼다 (ㄱ, ㄴ, ㄷ, ㄹ / 소문자 o, x 도 가능) {% endcomment %}
