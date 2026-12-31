@@ -1,0 +1,40 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+{% include problem-list-style.html %}
+
+<style>
+  .day-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1em;
+    margin: 0.2em 0 1em;
+    padding-left: 1.3em;
+    list-style: none;
+  }
+  .day-list li {
+    margin: 0;
+  }
+  .day-list a {
+    text-decoration: none;
+  }
+  .day-list a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+{% assign months = site.journal | sort: "date" | reverse | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+{% for month in months %}
+<details class="exam-toggle">
+  <summary>{{ month.name }}</summary>
+  {% assign days = month.items | sort: "date" %}
+  <ul class="day-list">
+  {% for p in days %}
+    <li><a href="{{ p.url | relative_url }}" title="{{ p.title }}">{{ p.date | date: "%-d" }}일</a></li>
+  {% endfor %}
+  </ul>
+</details>
+{% endfor %}

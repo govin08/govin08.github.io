@@ -1,0 +1,7 @@
+{% comment %} 한 시험의 문항 목록: 번호와 단원만 {% endcomment %}
+{% assign entries = site.problems | where: "exam", include.exam | sort: "number" %}
+<ul class="problem-list">
+{% for p in entries %}
+  <li><a href="{{ p.url | relative_url }}" title="{{ p.title }}"><span class="problem-list__number">{{ p.number }}번{% if p.elective %}({{ p.elective }}){% endif %}</span>{% if p.subject %}<span class="problem-list__subject">{{ p.subject }}</span>{% endif %}</a></li>
+{% endfor %}
+</ul>

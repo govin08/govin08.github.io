@@ -96,8 +96,45 @@ layout: single
       padding: 0.6em 0.5em 0;
     }
   }
+  /* 제목 없는 상자: cond는 (가), (나) 조건, plain은 과정 */
+  .bogi.cond,
+  .bogi.plain {
+    padding-top: 0.8em;
+  }
+  .bogi.cond p {
+    padding-left: 2.2em;
+    text-indent: -2.2em;
+  }
+  .bogi.plain p {
+    padding-left: 0;
+    text-indent: 0;
+  }
+  /* 확률분포표 */
+  .dist {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 0 0 1.3em;
+    border-collapse: collapse;
+    font-size: 1em;
+  }
+  .dist td {
+    padding: 0.4em 0.1em;
+    border: 1px solid #222;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .dist td:first-child {
+    width: 22%;
+  }
+  @media (max-width: 599px) {
+    .dist {
+      font-size: 0.75em;
+    }
+  }
   .options {
     display: grid;
+    align-items: center;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.4em 1em;
     margin-bottom: 1.3em;

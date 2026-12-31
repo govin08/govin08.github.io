@@ -90,9 +90,9 @@ author:
   # location         : "Korea"
   # email            : "govindah08@gmail.com"
   links:
-    - label: "Journal"
-      icon: "fas fa-fw fa-book"
-      url: "/journal/"
+    - label: "Problems"
+      icon: "fas fa-fw fa-pencil-alt"
+      url: "/problems/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/govin08"

@@ -1,5 +1,5 @@
 ---
-layout: collection
+layout: journal-months
 title: "Journal"
 permalink: /journal/
 collection: journal
