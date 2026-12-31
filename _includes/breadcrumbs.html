@@ -26,7 +26,7 @@
         <span class="sep">{{ site.data.ui-text[site.locale].breadcrumb_separator | default: "/" }}</span>
       {% endif %}
       {% if forloop.last %}
-        <li class="current">{{ page.title }}</li>
+        <li class="current">{% if page.collection == 'problems' and page.number %}{{ page.number }}번{% if page.elective %}({{ page.elective }}){% endif %}{% else %}{{ page.title }}{% endif %}</li>
       {% else %}
         {% assign i = i | plus: 1 %}
         {% assign crumb_name = crumb | replace: '-', ' ' | replace: '%20', ' ' | capitalize %}
