@@ -129,7 +129,7 @@ layout: single
   }
   @media (max-width: 599px) {
     .dist {
-      font-size: 0.75em;
+      font-size: 0.85em;
     }
   }
   .options {
@@ -146,6 +146,21 @@ layout: single
   }
   .options span {
     white-space: nowrap;
+  }
+
+  /* 폰(폭 599px 이하)에서만: 문제가 한눈에 들어오도록 글씨, 그림, 들여쓰기를 줄인다 */
+  @media (max-width: 599px) {
+    .layout--problem .page__content {
+      font-size: 14px;
+    }
+    .exam .MJXc-display,
+    .exam .MathJax_Display {
+      padding-left: 1em;
+    }
+    /* 넓어야 하는 그림은 {: .wide} 를 붙이면 줄지 않는다 */
+    .exam img:not(.wide) {
+      max-width: 240px;
+    }
   }
 </style>
 
