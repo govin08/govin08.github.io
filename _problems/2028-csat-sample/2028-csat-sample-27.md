@@ -50,3 +50,62 @@ $$
 </div>
 
 ---
+
+점 $$\mathrm{A}_n$$, $$\mathrm{A}_{n+1}$$의 $x$좌표는 각각 $2^{a_n}$, $2^{a_{n+1}}$이므로
+
+$$
+\begin{align*}
+2^{a_n}:2^{a_{n+1}}&=1:4\\
+2^{a_{n+1}}&=4\times2^{a_n}=2^{a_n+2}\\
+a_{n+1}&=a_n+2
+\end{align*}
+$$
+
+이다.
+따라서 등차수열 $$\{a_n\}$$의 공차는 $2$이고, (가)에 알맞은 수는 $p=2$이다.
+
+점 $$\mathrm{B}_n$$의 $y$좌표는 $(2^{a_n})^2=4^{a_n}$이므로
+
+$$
+\begin{align*}
+T_n
+&=\frac12\times\overline{\mathrm{A}_n\mathrm{B}_n}\times\overline{\mathrm{A}_n\mathrm{A}_{n+1}}\\
+&=\frac12\times4^{a_n}\times(2^{a_{n+1}}-2^{a_n})\\
+&=\frac12\times4^{a_n}\times2^{a_n}(2^2-1)\\
+&=\frac32\times8^{a_n}
+\end{align*}
+$$
+
+이다.
+따라서 (나)에 알맞은 수는 $q=\frac32$이다.
+
+수열 $$\{a_n\}$$은 첫째항이 $1$, 공차가 $2$인 등차수열이므로 $a_n=1+(n-1)\times2$이고
+
+$$
+T_n=\frac32\times8^{1+(n-1)\times2}=12\times(8^2)^{n-1}
+$$
+
+이다.
+즉, 수열 $$\{T_n\}$$은 첫째항이 $12$, 공비가 $8^2$인 등비수열이므로
+
+$$
+\begin{align*}
+\sum_{n=1}^5T_n
+&=\frac{12\{(8^2)^5-1\}}{8^2-1}\\
+&=\frac{12}{63}\times(2^{30}-1)\\
+&=\frac4{21}\times(2^{30}-1)
+\end{align*}
+$$
+
+이다.
+따라서 (다)에 알맞은 수는 $r=\frac4{21}$이다.
+
+그러므로
+
+$$
+\frac p{q\times r}=\frac2{\frac32\times\frac4{21}}=\frac2{\frac27}=7
+$$
+
+이다.
+
+답 : $7$
