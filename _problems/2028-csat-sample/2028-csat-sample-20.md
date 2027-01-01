@@ -33,3 +33,73 @@ $$
 </div>
 
 ---
+
+함수 $y=f(x)$의 그래프와 $x$축, $y$축으로 둘러싸인 세 부분의 넓이를 그림과 같이 $A$, $B$, $C$라 하자.
+
+![함수 y=f(x)의 그래프와 넓이 A, B, C](/problems/2028-csat-sample/2028-csat-sample-images/20-1.svg){: .align-center width="300"}
+
+$$g'(x)=f(x)$$이므로 $x\ge0$에서 함수 $g(x)$의 증가와 감소를 표로 나타내면 다음과 같다.
+
+$$
+\small\begin{array}{c|c|c|c|c|c|c|c|c}
+x&0&\cdots&\alpha&\cdots&\beta&\cdots&\gamma&\cdots\\
+\hline
+g'(x)&&-&0&+&0&-&0&+\\
+\hline
+g(x)&A-B&\searrow&-B&\nearrow&0&\searrow&-C&\nearrow
+\end{array}
+$$
+
+함수 $g(x)$는 $x=\beta$에서 극대이고 극댓값이 $0$이므로 $g(\beta)=0$이다.
+이를 기준으로
+
+$$
+\begin{align*}
+g(\alpha)&=-B\\
+g(0)&=A-B\\
+g(\gamma)&=-C
+\end{align*}
+$$
+
+이다.
+
+그런데 $g(0)=0$이므로 $A-B=0$, 즉 $A=B$이다.
+
+$h(\beta)=8$에서
+
+$$
+\begin{align*}
+A+B=2A&=8\\
+A&=4
+\end{align*}
+$$
+
+이므로 $A=B=4$이다.
+또, $h(\gamma)=24$에서
+
+$$
+\begin{align*}
+A+B+C=8+C&=24\\
+C&=16
+\end{align*}
+$$
+
+이다.
+
+따라서
+
+$$
+\begin{align*}
+g(\alpha)-g(\gamma)
+&=\int_0^\alpha f(t)\,dt-\int_0^\gamma f(t)\,dt\\
+&=\int_\gamma^\alpha f(t)\,dt\\
+&=-\int_\alpha^\gamma f(t)\,dt\\
+&=-(B-C)\\
+&=-4+16\\
+&=12
+\end{align*}
+$$
+
+이다.
+
+답 : ① $12$
