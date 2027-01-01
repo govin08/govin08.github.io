@@ -3,7 +3,7 @@
   글의 date가 일기 날짜와 같고, 문제 아래(--- 다음)에 풀이가 있는 글만 나옵니다.
 {%- endcomment -%}
 {%- assign s_day = page.date | date: "%Y-%m-%d" -%}
-{%- assign s_exams = site.problems | group_by: "exam" | sort: "name" | reverse -%}
+{%- assign s_exams = site.problems | group_by: "exam" | sort: "name" -%}
 {%- for s_exam in s_exams -%}
   {%- assign s_items = s_exam.items | sort: "number" -%}
   {%- assign s_line = "" -%}
