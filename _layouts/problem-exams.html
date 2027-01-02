@@ -6,7 +6,7 @@ layout: archive
 
 {% include problem-list-style.html %}
 
-{% assign exams = site.pages | where: "layout", "problem-exam" | sort: "exam_date" | reverse %}
+{% assign exams = site.pages | where: "layout", "problem-exam" | sort: "order" | reverse %}
 {% for exam in exams %}
 <details class="exam-toggle">
   <summary>{{ exam.title }}</summary>

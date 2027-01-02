@@ -1,11 +1,12 @@
 {%- comment -%}
   "오늘의 기록" 상자에 그날 푼 문제를 표시합니다.
   글의 date가 일기 날짜와 같고, 문제 아래(--- 다음)에 풀이가 있는 글만 나옵니다.
+  시험 순서는 시험 페이지(_pages/problems-*.md)의 order(푼 순서)를 따릅니다.
 {%- endcomment -%}
 {%- assign s_day = page.date | date: "%Y-%m-%d" -%}
-{%- assign s_exams = site.problems | group_by: "exam" | sort: "name" -%}
+{%- assign s_exams = site.pages | where: "layout", "problem-exam" | sort: "order" -%}
 {%- for s_exam in s_exams -%}
-  {%- assign s_items = s_exam.items | sort: "number" -%}
+  {%- assign s_items = site.problems | where: "exam", s_exam.exam | sort: "number" -%}
   {%- assign s_line = "" -%}
   {%- for p in s_items -%}
     {%- assign p_day = p.date | date: "%Y-%m-%d" -%}
@@ -20,9 +21,7 @@
       {%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
-  {%- if s_line != "" -%}
-    {%- assign s_url = "/problems/" | append: s_exam.name | append: "/" -%}
-    {%- assign s_page = site.pages | where: "url", s_url | first %}
-  <p><strong>푼 문제</strong> {{ s_page.title | default: s_exam.name }} {{ s_line }}</p>
+  {%- if s_line != "" %}
+  <p><strong>푼 문제</strong> {{ s_exam.title }} {{ s_line }}</p>
   {%- endif -%}
 {%- endfor -%}
